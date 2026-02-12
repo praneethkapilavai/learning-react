@@ -3,6 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import Product from './components/Product.jsx';
 import StateChangeDemo from './components/StateChangeDemo.jsx';
 import ApiDemo from './components/ApiDemo.jsx'
+import FormDemo from './components/FormDemo.jsx';
 function App() {
 
     let products=[
@@ -14,8 +15,11 @@ function App() {
 
 
     return (  
+      // <div>
+      //   { <ApiDemo />}
+      // </div>
       <div>
-        { <ApiDemo />}
+        { <FormDemo/> }
       </div>
     );
 
