@@ -3,7 +3,9 @@ function FormDemo(){
 
     // states
 
-    let {register , handleSubmit} = useForm()
+    let {register , handleSubmit , formState:{errors}} = useForm()
+
+    console.log(errors)
 
     // useform is a hook function returns an object 
     // but here we are destucturing 2 properties only which we need..
@@ -22,8 +24,9 @@ function FormDemo(){
         <div className="container" >
             <form action="" className="mx-auto w-50 mt-5"  onSubmit={handleSubmit(submitForm)}>
 
-                {/* Username */} <input type="text" placeholder="Username" {...register("name")} className="form-control mb-3"  />
-
+                {/* Username */} <input type="text" placeholder="Username" {...register("name", {required:true  , minLength:4})} className="form-control mb-3"  />
+                {errors.name?.type === 'required' && <p className="text-danger">Username is required</p> }
+                {errors.name?.type === 'minLength' && <p className="text-danger">Enter min 3 characters</p> }
                 {/* Age */} <input type="number"  placeholder="Age" {...register("age")} className="form-control mb-3" />
 
                 {/* Course */}
@@ -35,11 +38,25 @@ function FormDemo(){
                 </select>
 
                 {/* Skills */}
-                {/* <div className="mb-3">
+                <div className="mb-3">
                     <div className="form-check">
-                        <input type="text"  name="" id="" />
+                        <input type="checkbox" {...register("css" )} id="css" className="form-check-input"/>
+                        <label htmlFor="css" className="form-check-label">CSS</label>
                     </div>
-                </div> */}
+                </div>
+                <div className="mb-3">
+                    <div className="form-check">
+                        <input type="checkbox" {...register("React")} id="React" className="form-check-input"/>
+                        <label htmlFor="React" className="form-check-label">React</label>
+                    </div>
+                </div>
+                <div className="mb-3">
+                    <div className="form-check">
+                        <input type="checkbox" {...register("Angular")} id="Angular" className="form-check-input"/>
+                        <label htmlFor="Angular" className="form-check-label">Angular</label>
+                    </div>
+                </div>
+
 
                 <button type="submit" className="btn btn-success">Submit</button>
             </form>
