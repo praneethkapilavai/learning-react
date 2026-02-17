@@ -8,6 +8,8 @@ import Register from './components/Register'
 import Vuejs from './components/Vuejs'
 import Technologies from './components/Technologies'
 import Login from './components/Login'
+import Child1contextdemo from './components/Child1contextdemo'
+import Child2contextdemo from './components/Child2contextdemo'
 import {createBrowserRouter , RouterProvider} from 'react-router-dom'
 function App(){
 
@@ -54,7 +56,19 @@ function App(){
   ])
 
   return ( 
-    <RouterProvider router={browserRouterObj}/>
+
+    // <RouterProvider router={browserRouterObj}/>
+    <div className='container'>
+      <div className='row'>
+        <div className='col-sm-6'>
+          <Child1contextdemo/>  
+        </div>
+        <div className='col-sm-6'>
+          <Child2contextdemo/>
+        </div>
+      </div>
+    </div>
+    
   )
 }
 
