@@ -1,7 +1,7 @@
 import React from 'react'
 
 function CurrentWeatherCard(props) {
-    console.log("Props : ",props)
+    // console.log("Props : ",props)
     
     let {data , city} = props
 

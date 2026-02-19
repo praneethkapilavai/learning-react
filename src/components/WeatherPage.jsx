@@ -11,10 +11,21 @@ function WeatherPage() {
     const forecastDayURL = 'https://api.openweathermap.org/data/2.5/weather?q={city name}&appid={API key}'
 
     const [currWeather , setCurrentWeather] = useState(null)
-    const [forecaseWeather , setForeCastWeather] = useState(null)
+    const [foreCastWeather , setForeCastWeather] = useState(null)
     const [city , setCity] = useState("Hyderabad")
     const [error , setError] = useState(null)
     const [isLoading , setIsLoading] = useState(false)
+
+
+    const handleSearch = (newCity) =>{
+        if(newCity != null){
+            setCity(newCity)
+            setError(null)
+            setIsLoading(false)
+            setError(null)
+        }
+    }
+
 
     async function fetchData(){
         setIsLoading(true)
@@ -24,7 +35,7 @@ function WeatherPage() {
             let currRes = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
             
             // fetch forecast weather data
-            let foreCastRes = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city }&appid=${apiKey}&units=metric`)
+            let foreCastRes = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`)
 
             if(currRes.status != 200 ||  foreCastRes.status != 200) {
                 throw new Error("City Not Found")
@@ -44,7 +55,7 @@ function WeatherPage() {
             
         }
         catch(err){
-            setError("Failed to fetch Data")
+            setError(`Failed to fetch Data in City ${city}`)
             setCurrentWeather(null)
             setForeCastWeather(null)
         }
@@ -56,17 +67,27 @@ function WeatherPage() {
 
     useEffect(()=>{
         fetchData()
-    }, [])
+    }, [city])
 
   return (
     <div className='container'>
-        <SearchBar/>
+        <SearchBar handleSearch = {handleSearch}  />
         {/* pass current data as props only if its not cull */}
+
+        {
+            error != null && <div className='bg-danger text-white fs-2 p-4 '>
+                {error}
+            </div>
+        }
+
         {
            currWeather!=null && <CurrentWeatherCard data = {currWeather} city = {city}/>
         }
         {
-            forecaseWeather!=null && <ForeCastDay data = {forecaseWeather} city = {city}/>
+           foreCastWeather != null &&
+            <div className='d-flex overflow-x-auto'> 
+                { foreCastWeather.list.map((foreCastObj , index) => <ForeCastDay data = {foreCastObj} key = {index} /> )}    
+            </div>
         }
     </div>
   )
